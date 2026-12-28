@@ -1,0 +1,144 @@
+{
+  "dataset": {
+    "raw_rows": 301,
+    "clean_rows": 299,
+    "missing_values": 0,
+    "duplicates_removed": 2,
+    "reference_year": 2019,
+    "unique_brands_raw": 44,
+    "unique_brands_grouped": 11,
+    "selling_price_min": 0.1,
+    "selling_price_max": 35.0,
+    "selling_price_mean": 4.59
+  },
+  "evaluation": {
+    "train_size": 239,
+    "test_size": 60,
+    "best_model": "Linear Regression",
+    "models": [
+      {
+        "model": "Linear Regression",
+        "cv_r2_mean": 0.8357,
+        "cv_r2_std": 0.1005,
+        "test_r2": 0.7782,
+        "test_rmse_lakhs": 2.391,
+        "test_mae_lakhs": 1.3949
+      },
+      {
+        "model": "Ridge Regression",
+        "cv_r2_mean": 0.8613,
+        "cv_r2_std": 0.0571,
+        "test_r2": 0.7758,
+        "test_rmse_lakhs": 2.4038,
+        "test_mae_lakhs": 1.4132
+      },
+      {
+        "model": "Lasso Regression",
+        "cv_r2_mean": 0.8757,
+        "cv_r2_std": 0.0424,
+        "test_r2": 0.7587,
+        "test_rmse_lakhs": 2.4936,
+        "test_mae_lakhs": 1.4753
+      },
+      {
+        "model": "Gradient Boosting",
+        "cv_r2_mean": 0.886,
+        "cv_r2_std": 0.1109,
+        "test_r2": 0.6924,
+        "test_rmse_lakhs": 2.8158,
+        "test_mae_lakhs": 1.2178
+      },
+      {
+        "model": "Random Forest",
+        "cv_r2_mean": 0.8987,
+        "cv_r2_std": 0.0667,
+        "test_r2": 0.5617,
+        "test_rmse_lakhs": 3.3611,
+        "test_mae_lakhs": 1.3797
+      }
+    ],
+    "top_features": [
+      {
+        "feature": "Present_Price",
+        "importance": 0.91
+      },
+      {
+        "feature": "Car_Age",
+        "importance": 0.0574
+      },
+      {
+        "feature": "Kms_Driven",
+        "importance": 0.0121
+      },
+      {
+        "feature": "Brand: other",
+        "importance": 0.011
+      },
+      {
+        "feature": "Seller_Type_Individual",
+        "importance": 0.0019
+      },
+      {
+        "feature": "Transmission_Manual",
+        "importance": 0.0012
+      },
+      {
+        "feature": "Brand: city",
+        "importance": 0.0011
+      },
+      {
+        "feature": "Seller_Type_Dealer",
+        "importance": 0.0011
+      },
+      {
+        "feature": "Transmission_Automatic",
+        "importance": 0.0009
+      },
+      {
+        "feature": "Fuel_Type_Diesel",
+        "importance": 0.0008
+      }
+    ],
+    "sample_predictions": [
+      {
+        "input": {
+          "Present_Price": 6.5,
+          "Kms_Driven": 30000,
+          "Car_Age": 4,
+          "Owner": 0,
+          "Fuel_Type": "Petrol",
+          "Seller_Type": "Dealer",
+          "Transmission": "Manual",
+          "Brand_Grouped": "other"
+        },
+        "predicted_selling_price_lakhs": 4.6
+      },
+      {
+        "input": {
+          "Present_Price": 14.0,
+          "Kms_Driven": 45000,
+          "Car_Age": 3,
+          "Owner": 0,
+          "Fuel_Type": "Diesel",
+          "Seller_Type": "Dealer",
+          "Transmission": "Automatic",
+          "Brand_Grouped": "city"
+        },
+        "predicted_selling_price_lakhs": 11.62
+      },
+      {
+        "input": {
+          "Present_Price": 0.95,
+          "Kms_Driven": 28000,
+          "Car_Age": 5,
+          "Owner": 0,
+          "Fuel_Type": "Petrol",
+          "Seller_Type": "Individual",
+          "Transmission": "Manual",
+          "Brand_Grouped": "bajaj"
+        },
+        "predicted_selling_price_lakhs": 0.81
+      }
+    ]
+  }
+}
